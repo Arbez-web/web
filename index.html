@@ -84,7 +84,6 @@
             </div>
         </section>
 
-
             <section class="detalles seccion" id="detalles">
             <div class="seccion__cabecera">
                 <div><p class="sobre-titulo">VEHICLE INFORMATION</p><h2>FICHA DEL <span>VEHÍCULO</span></h2></div>
@@ -124,3 +123,126 @@
                 <div class="detalle__contenido"><p class="sobre-titulo">08 / LIGHTWEIGHT SPORTS CAR</p><h3>LOTUS ELISE</h3><p>Un deportivo ligero de diseño compacto, conocido por su enfoque en la agilidad y la conducción.</p><div class="detalle__datos"><div><span>MODELO</span><strong>Elise</strong></div><div><span>PRECIO</span><strong>Por consultar</strong></div><div><span>CATEGORÍA</span><strong>Deportivo</strong></div><div><span>ORIGEN</span><strong>Reino Unido</strong></div></div><a class="boton boton--amarillo" href="#catalogo">VOLVER AL CATÁLOGO</a></div>
             </article>
         </section>
+
+            <section class="bloque-extra seccion anadir" id="anadir">
+            <p class="sobre-titulo">BUILD YOUR OWN GARAGE</p>
+            <h2>AÑADIR <span>COCHES</span></h2>
+            <p class="anadir__intro">Añade tus propios vehículos al catálogo. Completa el formulario con una imagen, un nombre y una descripción corta.</p>
+            <form class="formulario-coches" id="formulario-coches">
+                <div class="formulario__campo">
+                    <label for="nombre-coche">Nombre del coche</label>
+                    <input type="text" id="nombre-coche" required maxlength="60" placeholder="Ej. Nissan Skyline R34">
+                </div>
+                <div class="formulario__campo">
+                    <label for="imagen-coche">URL de la imagen</label>
+                    <input type="url" id="imagen-coche" required placeholder="https://ejemplo.com/coche.jpg">
+                </div>
+                <div class="formulario__campo">
+                    <label for="descripcion-coche">Descripción corta</label>
+                    <textarea id="descripcion-coche" required maxlength="180" rows="3" placeholder="Describe brevemente el vehículo..."></textarea>
+                </div>
+                <button class="boton boton--amarillo" type="submit">AÑADIR AL CATÁLOGO</button>
+                <p class="formulario__mensaje" id="mensaje-formulario" aria-live="polite"></p>
+            </form>
+            <p class="anadir__ayuda">Los coches añadidos se guardan en el almacenamiento local del navegador y seguirán ahí cuando vuelvas a abrir la página en el mismo navegador.</p>
+            <a class="boton boton--amarillo" href="#catalogo">VER MI CATÁLOGO</a>
+        </section>
+        <section class="bloque-extra bloque-extra--reservas seccion" id="reservas">
+            <p class="sobre-titulo">BOOK YOUR MACHINE</p>
+            <h2>RESERVAS <span>ARBEZ</span></h2>
+            <p class="anadir__intro">Elige dónde y cuándo quieres recoger tu vehículo.</p>
+
+            <form class="formulario-reserva" id="formulario-reserva">
+                <div class="reserva__campo reserva__campo--completo">
+                    <label for="recogida-lugar">LUGAR DE RECOGIDA</label>
+                    <select id="recogida-lugar" required>
+                        <option value="">Selecciona una ciudad o ubicación</option>
+                        <optgroup label="MADRID">
+                            <option>Aeropuerto Adolfo Suárez Madrid-Barajas</option>
+                            <option>Estación Madrid-Atocha</option>
+                            <option>Estadio Santiago Bernabéu</option>
+                        </optgroup>
+                        <optgroup label="ZARAGOZA">
+                            <option>Estación Zaragoza-Delicias</option>
+                            <option>Plaza del Pilar</option>
+                            <option>Aeropuerto de Zaragoza</option>
+                        </optgroup>
+                        <optgroup label="BARCELONA">
+                            <option>Aeropuerto Josep Tarradellas Barcelona-El Prat</option>
+                            <option>Estación Barcelona-Sants</option>
+                            <option>Plaça de Catalunya</option>
+                        </optgroup>
+                        <optgroup label="VALENCIA">
+                            <option>Aeropuerto de Valencia</option>
+                            <option>Estación Valencia-Joaquín Sorolla</option>
+                            <option>Ciudad de las Artes y las Ciencias</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="reserva__fechas">
+                    <div class="reserva__campo">
+                        <label for="fecha-recogida">FECHA DE RECOGIDA</label>
+                        <input type="date" id="fecha-recogida" required>
+                        <label class="reserva__subetiqueta" for="hora-recogida">HORA</label>
+                        <input type="time" id="hora-recogida" value="10:00" required>
+                    </div>
+                    <div class="reserva__campo">
+                        <label for="fecha-devolucion">FECHA DE DEVOLUCIÓN</label>
+                        <input type="date" id="fecha-devolucion" required>
+                        <label class="reserva__subetiqueta" for="hora-devolucion">HORA</label>
+                        <input type="time" id="hora-devolucion" value="10:00" required>
+                    </div>
+                </div>
+
+                <div class="reserva__campo reserva__campo--completo reserva__otra-oficina">
+                    <label class="reserva__check" for="otra-oficina">
+                        <input type="checkbox" id="otra-oficina">
+                        <span>Devolver el vehículo en otra oficina</span>
+                    </label>
+                    <div id="campo-devolucion" class="reserva__campo reserva__campo--completo" hidden>
+                        <label for="devolucion-lugar">LUGAR DE DEVOLUCIÓN</label>
+                        <select id="devolucion-lugar">
+                            <option value="">Selecciona dónde devolverlo</option>
+                            <optgroup label="MADRID">
+                                <option>Aeropuerto Adolfo Suárez Madrid-Barajas</option>
+                                <option>Estación Madrid-Atocha</option>
+                                <option>Estadio Santiago Bernabéu</option>
+                            </optgroup>
+                            <optgroup label="ZARAGOZA">
+                                <option>Estación Zaragoza-Delicias</option>
+                                <option>Plaza del Pilar</option>
+                                <option>Aeropuerto de Zaragoza</option>
+                            </optgroup>
+                            <optgroup label="BARCELONA">
+                                <option>Aeropuerto Josep Tarradellas Barcelona-El Prat</option>
+                                <option>Estación Barcelona-Sants</option>
+                                <option>Plaça de Catalunya</option>
+                            </optgroup>
+                            <optgroup label="VALENCIA">
+                                <option>Aeropuerto de Valencia</option>
+                                <option>Estación Valencia-Joaquín Sorolla</option>
+                                <option>Ciudad de las Artes y las Ciencias</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="reserva__campo">
+                    <label for="edad-conductor">EDAD DEL CONDUCTOR</label>
+                    <select id="edad-conductor" required>
+                        <option value="18-24">18 - 24 años</option>
+                        <option value="25-74" selected>25 - 74 años</option>
+                        <option value="75+">75 años o más</option>
+                    </select>
+                </div>
+                <button class="boton boton--amarillo reserva__boton" type="submit">BUSCAR DISPONIBILIDAD</button>
+                <p class="formulario__mensaje" id="mensaje-reserva" aria-live="polite"></p>
+                <div class="reserva__resultado" id="resultado-reserva" aria-live="polite" hidden></div>
+            </form>
+        </section>
+    </main>
+
+    <footer><a class="logo" href="#inicio">ARBEZ<span> MOTORSPORT</span></a><p>BUILT FOR THE STREETS · 2026</p></footer>
+    <script src="assets/js/coches.js"></script>\n    <script src="assets/js/reservas.js"></script>\n</body>
+</html>
